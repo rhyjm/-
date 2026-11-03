@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>化學重點筆記</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#eef1f3; --sheet:#fbfcfd; --ink:#1b2430; --muted:#5a6676;
+  --line:#cfd6dd; --cobalt:#2546b8; --cobalt-wash:#e3e9f8;
+  --pink:#c2185b; --pink-wash:#fbe7ef; --tile:#1b2430; --tile-ink:#fbfcfd;
+  --serif:"Noto Serif TC","Songti TC",serif;
+  --sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#12171d; --sheet:#182029; --ink:#e4e9ee; --muted:#9aa6b4;
+    --line:#2c3743; --cobalt:#8ea8ff; --cobalt-wash:#1e2a48;
+    --pink:#ff7fae; --pink-wash:#3a1d2a; --tile:#e4e9ee; --tile-ink:#12171d;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#12171d; --sheet:#182029; --ink:#e4e9ee; --muted:#9aa6b4;
+  --line:#2c3743; --cobalt:#8ea8ff; --cobalt-wash:#1e2a48;
+  --pink:#ff7fae; --pink-wash:#3a1d2a; --tile:#e4e9ee; --tile-ink:#12171d;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);
+  font-size:16.5px;line-height:1.8}
+
+/* ---------- layout ---------- */
+.shell{display:grid;grid-template-columns:240px minmax(0,1fr);gap:48px;
+  max-width:1120px;margin:0 auto;padding:40px 24px 80px}
+.rail{position:sticky;top:32px;align-self:start}
+.rail h1{font-family:var(--serif);font-weight:900;font-size:1.55rem;line-height:1.3;margin:0 0 6px}
+.rail .lede{color:var(--muted);font-size:.92rem;margin:0 0 24px}
+
+.tiles{display:flex;flex-direction:column;gap:12px}
+.tile{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;
+  column-gap:14px;align-items:center;text-decoration:none;color:var(--ink);
+  padding:6px;border-radius:6px}
+.tile:hover .sym, .tile:focus-visible .sym{outline:2px solid var(--cobalt);outline-offset:3px}
+.tile .sym{grid-row:1 / span 2;width:64px;height:72px;background:var(--tile);color:var(--tile-ink);
+  border-radius:4px;position:relative;display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif);font-weight:900;font-size:2rem}
+.tile .sym small{position:absolute;top:4px;left:6px;font-family:var(--sans);font-weight:500;font-size:.7rem}
+.tile .t1{font-weight:700;font-size:.98rem;line-height:1.3}
+.tile .t2{color:var(--muted);font-size:.8rem;line-height:1.3}
+
+.quiz{margin-top:28px;display:flex;align-items:center;gap:10px;font-size:.92rem;cursor:pointer;user-select:none}
+.quiz input{width:18px;height:18px;accent-color:var(--pink)}
+.quiz-hint{color:var(--muted);font-size:.8rem;margin:6px 0 0}
+
+/* ---------- content ---------- */
+main{min-width:0}
+.unit{background:var(--sheet);border:1px solid var(--line);border-radius:4px;padding:40px 44px;margin-bottom:36px}
+.unit-head{display:flex;gap:22px;align-items:flex-end;margin-bottom:28px;
+  padding-bottom:22px;border-bottom:2px solid var(--ink)}
+.unit-head .big{width:112px;height:128px;flex:none;background:var(--tile);color:var(--tile-ink);border-radius:4px;
+  position:relative;display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif);font-weight:900;font-size:3.6rem}
+.unit-head .big small{position:absolute;top:8px;left:10px;font-family:var(--sans);font-size:.95rem;font-weight:500}
+.unit-head .big span{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-family:var(--sans);font-size:.72rem;font-weight:500;opacity:.8}
+.unit-head h2{font-family:var(--serif);font-weight:900;font-size:2rem;line-height:1.25;margin:0}
+.unit-head p{margin:4px 0 0;color:var(--muted);font-size:.95rem}
+
+.unit h3{font-family:var(--serif);font-weight:600;font-size:1.22rem;margin:34px 0 10px;color:var(--ink)}
+.unit h3:first-of-type{margin-top:0}
+.prose{max-width:68ch}
+p{margin:8px 0}
+ul,ol{margin:8px 0;padding-left:1.4em;max-width:68ch}
+li{margin:4px 0}
+li::marker{color:var(--muted)}
+
+.eq{font-family:"Cambria Math","Times New Roman",var(--serif);font-size:1.06rem;
+  border-left:3px solid var(--cobalt);background:var(--cobalt-wash);padding:12px 18px;margin:14px 0;max-width:68ch}
+.rule{border-left:3px solid var(--ink);padding:4px 0 4px 16px;margin:14px 0;max-width:68ch;font-weight:500}
+.trap{background:var(--pink-wash);border-left:3px solid var(--pink);padding:12px 18px;margin:14px 0;max-width:68ch}
+.trap::before{content:"易錯　";color:var(--pink);font-weight:700}
+
+.tbl{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;min-width:420px;width:100%;font-size:.95rem}
+th,td{text-align:left;vertical-align:top;padding:8px 12px;border-bottom:1px solid var(--line)}
+th{border-bottom:2px solid var(--ink);font-weight:700}
+
+/* key terms + quiz mode */
+.k{font-weight:700;color:var(--cobalt)}
+body.quiz-on .k{color:transparent;background:var(--cobalt-wash);border-radius:3px;
+  text-shadow:0 0 9px var(--cobalt);cursor:pointer}
+body.quiz-on .k.shown{color:var(--cobalt);text-shadow:none}
+.k:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+
+.pitfalls li{margin:8px 0}
+footer{color:var(--muted);font-size:.85rem;text-align:center}
+
+/* ---------- mobile ---------- */
+@media (max-width:860px){
+  .shell{grid-template-columns:1fr;gap:20px;padding:24px 16px 60px}
+  .rail{position:static}
+  .tiles{flex-direction:row;overflow-x:auto;gap:8px;padding-bottom:4px}
+  .tile{grid-template-columns:1fr;grid-template-rows:auto;flex:none}
+  .tile .t1,.tile .t2{display:none}
+  .unit{padding:24px 18px}
+  .unit-head{gap:14px}
+  .unit-head .big{width:76px;height:88px;font-size:2.4rem}
+  .unit-head h2{font-size:1.45rem}
+}
+@media print{
+  body{background:#fff}
+  .rail .tiles,.quiz,.quiz-hint{display:none}
+  .shell{display:block}
+  .unit{border:none;padding:0;break-inside:auto}
+  body.quiz-on .k{color:var(--cobalt);text-shadow:none;background:none}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<aside class="rail">
+  <h1>化學重點筆記</h1>
+  <p class="lede">第 1、2、4 單元　考前複習</p>
+  <nav class="tiles" aria-label="單元">
+    <a class="tile" href="#u1" aria-label="第 1 單元 化學基礎"><span class="sym"><small>1</small>基</span><span class="t1">化學基礎</span><span class="t2">單位、有效數字、物質分類</span></a>
+    <a class="tile" href="#u2" aria-label="第 2 單元 原子、分子與離子"><span class="sym"><small>2</small>原</span><span class="t1">原子、分子與離子</span><span class="t2">定律、原子結構、命名</span></a>
+    <a class="tile" href="#u4" aria-label="第 4 單元 反應與溶液計量"><span class="sym"><small>4</small>液</span><span class="t1">反應與溶液計量</span><span class="t2">沉澱、酸鹼、氧化還原</span></a>
+    <a class="tile" href="#trap" aria-label="常見失分點"><span class="sym"><small>!</small>錯</span><span class="t1">常見失分點</span><span class="t2">考前最後看一遍</span></a>
+  </nav>
+  <label class="quiz"><input type="checkbox" id="quizToggle">自測模式</label>
+  <p class="quiz-hint">打開後關鍵詞會遮起來，點一下顯示答案。</p>
+</aside>
+
+<main>
+
+<!-- ============ 第 1 單元 ============ -->
+<section class="unit" id="u1">
+  <div class="unit-head">
+    <div class="big"><small>1</small>基<span>Ch.1</span></div>
+    <div><h2>化學基礎</h2><p>Chemical Foundations</p></div>
+  </div>
+
+  <h3>科學方法</h3>
+  <p class="prose">三步驟：觀察 → 提出假說 → 實驗驗證。觀察分兩種：定性（無數字，如「天空是藍的」）與定量（量測值＝數字＋單位）。</p>
+  <p class="rule"><span class="k">理論（模型）</span>解釋「為什麼」，<span class="k">定律</span>描述「發生什麼」。質量守恆是定律，原子論是理論；理論會隨新證據修正。</p>
+
+  <h3>單位</h3>
+  <p class="prose">SI 七個基本單位：kg、m、s、K、A、mol、cd。體積不是基本單位，由長度導出：</p>
+  <div class="eq">1 L = 1 dm³ = 1000 cm³　　1 cm³ = 1 mL</div>
+  <p class="prose">質量和重量不同。<span class="k">質量</span>是物體抵抗運動狀態改變的程度，不隨地點變；<span class="k">重量</span>是重力對質量的作用力，在月球會變小。</p>
+
+  <h3>不確定度、準確度與精密度</h3>
+  <p class="prose">量測值要記錄所有確定位數，加上<span class="k">第一位估計位數</span>，最後一位預設誤差 ±1。所以 25.00 mL（移液管，24.99～25.01）比 25 mL（量筒，24～26）精密。</p>
+  <div class="tbl"><table>
+    <tr><th>名詞</th><th>意義</th></tr>
+    <tr><td>準確度 accuracy</td><td><span class="k">與真值的接近程度</span></td></tr>
+    <tr><td>精密度 precision</td><td><span class="k">多次量測彼此的一致程度</span></td></tr>
+    <tr><td>隨機誤差</td><td>偏高偏低機率相同，平均可抵銷</td></tr>
+    <tr><td>系統誤差</td><td>每次都往同一方向偏</td></tr>
+  </table></div>
+  <p class="rule">只有在<span class="k">沒有系統誤差</span>時，高精密度才代表高準確度。天平每次都多 1.000 g，量得再一致也不準。</p>
+
+  <h3>有效數字</h3>
+  <p class="prose">計數規則：</p>
+  <ul>
+    <li>非零數字一律算</li>
+    <li>前導零（0.0025 的前三個 0）<span class="k">不算</span></li>
+    <li>夾在中間的零（1.008）<span class="k">一定算</span></li>
+    <li>尾端零只有在<span class="k">有小數點</span>時才算：100 是 1 位，100. 和 1.00×10² 是 3 位</li>
+    <li>精確數（計數得來、定義值如 1 in = 2.54 cm）視為無限位</li>
+  </ul>
+  <p class="prose">運算規則：</p>
+  <ul>
+    <li>乘除看<span class="k">有效位數最少</span>者：4.56 × 1.4 = 6.4</li>
+    <li>加減看<span class="k">小數位數最少</span>者：12.11 + 18.0 + 1.013 = 31.1</li>
+  </ul>
+  <p class="trap">捨入只在最後做，而且只看要捨去的第一位：4.348 取兩位是 4.3，不可以先進成 4.35 再進成 4.4。</p>
+
+  <h3>因次分析</h3>
+  <p class="prose">用等量關係造單位因子，讓不要的單位消掉。例如 2.85 cm × (1 in / 2.54 cm) = 1.12 in。換算立方單位時，因子也要立方：(12 in / 1 ft)³。</p>
+
+  <h3>溫度</h3>
+  <div class="eq">T(K) = T(°C) + 273.15<br>T(°F) = T(°C) × 9/5 + 32<br>好記的形式：(T<sub>F</sub> + 40) / (T<sub>C</sub> + 40) = 9/5</div>
+  <p class="prose"><span class="k">−40 °C = −40 °F</span>。1 K 與 1 °C 的溫差一樣大，1 °F 最小（180 °F 對應 100 °C）。</p>
+
+  <h3>密度</h3>
+  <div class="eq">密度 = 質量 / 體積</div>
+  <p class="prose">可當換算因子，在質量與體積間互換。氣體密度遠小於液體和固體。</p>
+
+  <h3>物質分類</h3>
+  <ul>
+    <li>固體定形定體積；液體定體積不定形；氣體皆不定，可壓縮</li>
+    <li><span class="k">物理變化</span>不改變組成（沸騰、凝固、昇華）；<span class="k">化學變化</span>產生新物質</li>
+    <li>純物質分為元素（無法再分解）與化合物（只能用<span class="k">化學方法</span>分解成元素）</li>
+    <li>混合物組成可變：均相混合物就是<span class="k">溶液</span>（空氣、黃銅），非均相可看出不同部分（沙加水）</li>
+  </ul>
+  <p class="prose">分離混合物用物理方法：過濾（固液分離）、蒸餾（依<span class="k">揮發性</span>差異）、層析（依成分對流動相與固定相的親和力差異；固定相是固體，流動相是液體或氣體）。</p>
+</section>
+
+<!-- ============ 第 2 單元 ============ -->
+<section class="unit" id="u2">
+  <div class="unit-head">
+    <div class="big"><small>2</small>原<span>Ch.2</span></div>
+    <div><h2>原子、分子與離子</h2><p>Atoms, Molecules, and Ions</p></div>
+  </div>
+
+  <h3>三大基本定律</h3>
+  <div class="tbl"><table>
+    <tr><th>定律</th><th>提出者</th><th>內容</th></tr>
+    <tr><td>質量守恆</td><td>Lavoisier</td><td>反應前後總質量不變</td></tr>
+    <tr><td>定比定律</td><td>Proust</td><td>同一化合物中，各元素質量比固定</td></tr>
+    <tr><td>倍比定律</td><td>Dalton</td><td>兩元素形成多種化合物時，與 1 g 第一元素結合的第二元素質量成簡單整數比</td></tr>
+  </table></div>
+  <p class="prose">例：與 1 g C 結合的 O 分別為 1.33 g 和 2.66 g，比值 1:2，對應 CO 和 CO₂。做法是把各質量除以最小值，看是否成整數比。</p>
+
+  <h3>道耳頓原子論</h3>
+  <ol>
+    <li>元素由原子組成</li>
+    <li>同元素原子完全相同，不同元素原子不同</li>
+    <li>化合物由不同原子以固定數目比結合</li>
+    <li>化學反應只是原子重新排列，原子本身不變</li>
+  </ol>
+  <p class="prose">後來被修正的地方：原子可再分（有電子、質子、中子）；同元素原子不全相同（有<span class="k">同位素</span>）。Dalton 假設水是 OH，所以 O 的原子量算錯成 8。</p>
+  <p class="prose"><b>Gay-Lussac</b> 發現氣體反應體積成簡單整數比（2 體積 H₂ + 1 體積 O₂ → 2 體積水蒸氣）。<b>Avogadro</b> 解釋：同溫同壓下<span class="k">等體積氣體含相同粒子數</span>，並推得 H₂、O₂、Cl₂ 是雙原子分子。</p>
+  <p class="rule">七個雙原子元素：<span class="k">H₂、N₂、O₂、F₂、Cl₂、Br₂、I₂</span></p>
+
+  <h3>原子結構實驗</h3>
+  <div class="tbl"><table>
+    <tr><th>科學家</th><th>實驗</th><th>結論</th></tr>
+    <tr><td>Thomson</td><td>陰極射線管</td><td>射線是帶負電的電子；e/m = −1.76×10⁸ C/g；提出<span class="k">葡萄乾布丁模型</span></td></tr>
+    <tr><td>Millikan</td><td>油滴實驗</td><td>測出<span class="k">電子電量</span>，配合 e/m 算出電子質量 9.11×10⁻³¹ kg</td></tr>
+    <tr><td>Becquerel</td><td>鈾礦使底片感光</td><td>發現<span class="k">放射性</span></td></tr>
+    <tr><td>Rutherford</td><td>α 粒子撞金箔</td><td>多數直穿、少數大角度偏折或反彈 → 原子大多是空的，中心有<span class="k">小而密的帶正電原子核</span></td></tr>
+  </table></div>
+  <p class="prose">放射線三種：γ 是高能電磁波；β 是高速電子；α 帶 2+ 電荷，質量約電子 7300 倍。</p>
+
+  <h3>現代原子觀</h3>
+  <p class="prose">原子核直徑約 10⁻¹³ cm，原子約 10⁻⁸ cm。核幾乎占全部質量，體積極小、密度極高。</p>
+  <div class="tbl"><table>
+    <tr><th>粒子</th><th>質量</th><th>電荷</th></tr>
+    <tr><td>電子</td><td>9.109×10⁻³¹ kg</td><td>1−</td></tr>
+    <tr><td>質子</td><td>1.673×10⁻²⁷ kg</td><td>1+</td></tr>
+    <tr><td>中子</td><td>1.675×10⁻²⁷ kg</td><td>0</td></tr>
+  </table></div>
+  <p class="rule">化學性質由<span class="k">電子的數目與排列</span>決定，所以同位素化學性質幾乎相同。</p>
+  <p class="prose">符號 <sup>A</sup><sub>Z</sub>X：Z 是原子序（質子數），A 是質量數（質子＋中子）。</p>
+  <div class="eq">中子數 = A − Z<br>離子的電子數 = Z − 電荷</div>
+  <p class="prose">例：²³Na 有 11 個質子、12 個中子、11 個電子；Na⁺ 只有 10 個電子。</p>
+
+  <h3>分子與離子</h3>
+  <p class="prose">共價鍵靠<span class="k">共用電子</span>，形成分子；離子鍵靠正負離子吸引，形成離子固體。陽離子失電子，陰離子得電子。</p>
+  <p class="trap">NaCl 沒有「分子」，只能說化學式單位；CO₂ 才有分子。</p>
+
+  <h3>週期表</h3>
+  <p class="prose">直行稱族（group），橫列稱週期（period）。金屬占大多數，傾向失電子成陽離子；非金屬在右上方（加上氫），傾向得電子成陰離子，彼此以共價鍵結合。</p>
+  <div class="tbl"><table>
+    <tr><th>族</th><th>名稱</th><th>常見離子</th></tr>
+    <tr><td>1A</td><td>鹼金屬</td><td><span class="k">1+</span></td></tr>
+    <tr><td>2A</td><td>鹼土金屬</td><td><span class="k">2+</span></td></tr>
+    <tr><td>7A</td><td>鹵素</td><td><span class="k">1−</span>，雙原子分子</td></tr>
+    <tr><td>8A</td><td>惰性氣體</td><td>單原子、幾乎不反應</td></tr>
+  </table></div>
+  <p class="prose">Al 只形成 Al³⁺。</p>
+
+  <h3>命名</h3>
+  <div class="tbl"><table>
+    <tr><th>類型</th><th>判斷</th><th>規則與例子</th></tr>
+    <tr><td>Type I</td><td>金屬只有一種離子</td><td>陽離子用元素名，陰離子字根加 -ide。Li₃N lithium nitride</td></tr>
+    <tr><td>Type II</td><td>金屬有多種離子（多為過渡金屬）</td><td>用<span class="k">羅馬數字</span>標電荷，靠電荷平衡反推。Fe₂O₃ iron(III) oxide</td></tr>
+    <tr><td>Type III</td><td>兩個非金屬</td><td>用<span class="k">希臘字首</span>。N₂O₄ dinitrogen tetroxide</td></tr>
+  </table></div>
+  <p class="trap">Ag⁺、Zn²⁺、Cd²⁺ 只有一種電荷，不加羅馬數字。Hg(I) 以 Hg₂²⁺ 存在，所以 Hg₂O 是 mercury(I) oxide。Type III 第一個元素不加 mono（CO 是 carbon monoxide）。</p>
+  <p class="prose">字首：mono 1、di 2、tri 3、tetra 4、penta 5、hexa 6、hepta 7、octa 8、nona 9、deca 10。母音相接時省略 o 或 a。H₂O、NH₃、H₂O₂ 只用俗名。</p>
+
+  <p class="prose">多原子離子要硬背：</p>
+  <div class="tbl"><table>
+    <tr><th>離子</th><th>名稱</th><th>離子</th><th>名稱</th></tr>
+    <tr><td>NH₄⁺</td><td>ammonium</td><td>CO₃²⁻</td><td>carbonate</td></tr>
+    <tr><td>NO₂⁻</td><td>nitrite</td><td>HCO₃⁻</td><td>hydrogen carbonate</td></tr>
+    <tr><td>NO₃⁻</td><td>nitrate</td><td>C₂H₃O₂⁻</td><td>acetate</td></tr>
+    <tr><td>SO₃²⁻</td><td>sulfite</td><td>MnO₄⁻</td><td>permanganate</td></tr>
+    <tr><td>SO₄²⁻</td><td>sulfate</td><td>Cr₂O₇²⁻</td><td>dichromate</td></tr>
+    <tr><td>HSO₄⁻</td><td>hydrogen sulfate</td><td>CrO₄²⁻</td><td>chromate</td></tr>
+    <tr><td>OH⁻</td><td>hydroxide</td><td>O₂²⁻</td><td>peroxide</td></tr>
+    <tr><td>CN⁻</td><td>cyanide</td><td>C₂O₄²⁻</td><td>oxalate</td></tr>
+    <tr><td>PO₄³⁻</td><td>phosphate</td><td>S₂O₃²⁻</td><td>thiosulfate</td></tr>
+    <tr><td>HPO₄²⁻</td><td>hydrogen phosphate</td><td>SCN⁻</td><td>thiocyanate</td></tr>
+    <tr><td>H₂PO₄⁻</td><td>dihydrogen phosphate</td><td>Hg₂²⁺</td><td>mercury(I)</td></tr>
+  </table></div>
+
+  <p class="prose">含氧陰離子：氧少的 <span class="k">-ite</span>、氧多的 <span class="k">-ate</span>；四個一組時再加 hypo-（最少）與 per-（最多）。</p>
+  <div class="tbl"><table>
+    <tr><th>離子</th><th>名稱</th><th>對應酸</th></tr>
+    <tr><td>ClO⁻</td><td>hypochlorite</td><td>HClO hypochlorous acid</td></tr>
+    <tr><td>ClO₂⁻</td><td>chlorite</td><td>HClO₂ chlorous acid</td></tr>
+    <tr><td>ClO₃⁻</td><td>chlorate</td><td>HClO₃ chloric acid</td></tr>
+    <tr><td>ClO₄⁻</td><td>perchlorate</td><td>HClO₄ perchloric acid</td></tr>
+  </table></div>
+  <p class="prose">酸的命名：</p>
+  <ul>
+    <li>陰離子不含氧（-ide）→ <span class="k">hydro- + 字根 + -ic acid</span>：HCl hydrochloric acid、H₂S hydrosulfuric acid</li>
+    <li>-ate → <span class="k">-ic acid</span>：H₂SO₄ sulfuric acid</li>
+    <li>-ite → <span class="k">-ous acid</span>：HNO₂ nitrous acid</li>
+  </ul>
+  <p class="prose">同族元素可類推：SeO₄²⁻ 叫 selenate，BrO₃⁻ 叫 bromate。</p>
+</section>
+
+<!-- ============ 第 4 單元 ============ -->
+<section class="unit" id="u4">
+  <div class="unit-head">
+    <div class="big"><small>4</small>液<span>Ch.4</span></div>
+    <div><h2>化學反應類型與溶液計量</h2><p>Types of Chemical Reactions and Solution Stoichiometry</p></div>
+  </div>
+
+  <h3>水的性質</h3>
+  <p class="prose">水分子呈彎曲形（約 105°），O 端帶部分負電、H 端帶部分正電，是<span class="k">極性分子</span>。離子化合物溶於水時，正負離子被水分子包圍分散，稱為<span class="k">水合</span>（hydration）。「同類互溶」：極性與離子物質易溶於水，非極性的油脂不溶。</p>
+
+  <h3>電解質</h3>
+  <div class="tbl"><table>
+    <tr><th>類型</th><th>解離程度</th><th>例子</th><th>燈泡</th></tr>
+    <tr><td>強電解質</td><td>完全解離</td><td>可溶鹽類、強酸、強鹼</td><td>亮</td></tr>
+    <tr><td>弱電解質</td><td>少量解離</td><td>醋酸（0.1 M 時約 1%）、NH₃</td><td>暗</td></tr>
+    <tr><td>非電解質</td><td>不產生離子</td><td>蔗糖、乙醇</td><td>不亮</td></tr>
+  </table></div>
+  <p class="prose">課本列的強酸：<span class="k">HCl、HNO₃、H₂SO₄、HClO₄</span>（HBr、HI 也是強酸，這章沒列，但一般都要知道）。強鹼：<span class="k">NaOH、KOH</span>。H₂SO₄ 只有第一個 H⁺ 完全解離，水溶液主要是 H⁺ 和 HSO₄⁻。</p>
+  <p class="trap">「難溶」不等於「弱電解質」。AgCl 溶得極少，但溶解的部分完全解離；醋酸溶得很好，但只解離一點點。</p>
+
+  <h3>濃度與稀釋</h3>
+  <div class="eq">M = 溶質莫耳數 / 溶液體積（L）<br>莫耳數 = M × V<br>稀釋：M₁V₁ = M₂V₂</div>
+  <p class="prose">離子濃度要乘上下標：0.50 M Co(NO₃)₂ 中 [Co²⁺] = 0.50 M、[NO₃⁻] = 1.0 M。稀釋時溶質莫耳數不變。稀釋濃酸要<span class="k">酸加入水</span>。標準溶液指濃度精確已知的溶液，用容量瓶配製。</p>
+
+  <h3>三大反應類型</h3>
+  <p class="prose">沉澱反應、酸鹼反應、氧化還原反應。</p>
+
+  <h3>溶解度規則</h3>
+  <ol>
+    <li>硝酸鹽（NO₃⁻）大多可溶</li>
+    <li>鹼金屬離子（Li⁺、Na⁺、K⁺、Rb⁺、Cs⁺）和 NH₄⁺ 的鹽大多可溶</li>
+    <li>Cl⁻、Br⁻、I⁻ 鹽大多可溶，例外是 <span class="k">Ag⁺、Pb²⁺、Hg₂²⁺</span></li>
+    <li>硫酸鹽大多可溶，例外是 <span class="k">BaSO₄、PbSO₄、Hg₂SO₄、CaSO₄</span></li>
+    <li>氫氧化物大多難溶，可溶的是 NaOH、KOH；Ba(OH)₂、Sr(OH)₂、Ca(OH)₂ 微溶</li>
+    <li>S²⁻、CO₃²⁻、CrO₄²⁻、PO₄³⁻ 鹽大多難溶，除非陽離子是規則 2 的離子</li>
+  </ol>
+  <p class="prose">判斷沉澱：先寫出混合後所有離子，把一方的陽離子和另一方的陰離子互換配對，再用規則判斷誰不溶。Na₂SO₄ + Pb(NO₃)₂ → PbSO₄ 沉澱；KNO₃ + BaCl₂ 全部可溶，不反應。</p>
+
+  <h3>三種方程式</h3>
+  <div class="tbl"><table>
+    <tr><th>形式</th><th>KCl + AgNO₃ 的寫法</th></tr>
+    <tr><td>化學式方程式</td><td>KCl(aq) + AgNO₃(aq) → AgCl(s) + KNO₃(aq)</td></tr>
+    <tr><td>完全離子方程式</td><td>所有<span class="k">強電解質</span>拆成離子</td></tr>
+    <tr><td>淨離子方程式</td><td>刪去旁觀離子 K⁺、NO₃⁻：Ag⁺ + Cl⁻ → AgCl(s)</td></tr>
+  </table></div>
+  <p class="trap">固體、弱電解質、水、氣體都不拆。</p>
+
+  <h3>溶液計量步驟</h3>
+  <ol>
+    <li>列出溶液中所有物種</li>
+    <li>寫平衡淨離子方程式</li>
+    <li>用 M×V 算各反應物莫耳數</li>
+    <li>找限量試劑</li>
+    <li>算產物莫耳數</li>
+    <li>換成質量或濃度</li>
+  </ol>
+  <p class="prose">例：1.25 L × 0.0500 M Pb²⁺ = 0.0625 mol；2.00 L × 0.0250 M SO₄²⁻ = 0.0500 mol。1:1 反應，SO₄²⁻ 限量，生成 0.0500 mol PbSO₄ = 15.2 g。</p>
+  <p class="trap">算過量離子濃度時，分母要用混合後的總體積（例：28.0 + 53.0 = 81.0 mL）。</p>
+
+  <h3>酸鹼反應與滴定</h3>
+  <p class="prose">Arrhenius：酸產生 H⁺，鹼產生 OH⁻。Brønsted–Lowry：酸是<span class="k">質子提供者</span>，鹼是<span class="k">質子接受者</span>。</p>
+  <p class="prose">強酸＋強鹼的淨離子方程式就是 H⁺ + OH⁻ → H₂O。OH⁻ 與弱酸反應時寫成分子形式：OH⁻ + HC₂H₃O₂ → H₂O + C₂H₃O₂⁻，計算上視為完全反應。</p>
+  <div class="tbl"><table>
+    <tr><th>名詞</th><th>意義</th></tr>
+    <tr><td>滴定劑 titrant</td><td>濃度已知、裝在滴定管</td></tr>
+    <tr><td>被分析物 analyte</td><td>要測定的物質</td></tr>
+    <tr><td>當量點</td><td><span class="k">滴定劑剛好與被分析物完全反應</span></td></tr>
+    <tr><td>終點</td><td><span class="k">指示劑實際變色的點</span></td></tr>
+  </table></div>
+  <p class="prose">理想狀況下當量點與終點重合。酚酞在酸中無色、鹼中粉紅，終點大約比當量點多一滴鹼。標定 NaOH 常用 KHP（KHC₈H₄O₄，204.22 g/mol，只有一個酸性 H）。</p>
+
+  <h3>氧化數規則</h3>
+  <div class="tbl"><table>
+    <tr><th>對象</th><th>氧化數</th></tr>
+    <tr><td>元素態（Na、O₂、O₃、Hg）</td><td><span class="k">0</span></td></tr>
+    <tr><td>單原子離子</td><td><span class="k">等於電荷</span></td></tr>
+    <tr><td>F</td><td><span class="k">−1</span></td></tr>
+    <tr><td>O</td><td>通常 −2，過氧化物（O₂²⁻）為 <span class="k">−1</span></td></tr>
+    <tr><td>H（共價化合物）</td><td><span class="k">+1</span></td></tr>
+  </table></div>
+  <p class="prose">中性化合物各氧化數總和為 0，離子則等於離子電荷。NO₃⁻ 中 N 為 +5，SF₆ 中 S 為 +6。氧化數可以不是整數：Fe₃O₄ 中 Fe 是 +8/3（實際是兩個 Fe³⁺ 加一個 Fe²⁺）。寫法慣例：離子電荷寫「2+」，氧化數寫「+2」。</p>
+
+  <h3>氧化還原</h3>
+  <p class="prose"><span class="k">氧化</span>＝氧化數增加＝失去電子；<span class="k">還原</span>＝氧化數減少＝得到電子。口訣 OIL RIG：Oxidation Is Loss, Reduction Is Gain。</p>
+  <p class="rule">氧化劑本身<span class="k">被還原</span>，還原劑本身<span class="k">被氧化</span>。指出氧化劑、還原劑時要寫整個化合物（寫 CH₄，不寫 C）。</p>
+  <p class="prose">例：2PbS + 3O₂ → 2PbO + 2SO₂，S 從 −2 變 +4 被氧化，O 從 0 變 −2 被還原；氧化劑 O₂，還原劑 PbS。</p>
+
+  <h3>半反應法平衡（酸性溶液）</h3>
+  <ol>
+    <li>拆成氧化與還原兩個半反應</li>
+    <li>每個半反應依序平衡：H、O 以外的元素 → 用 <span class="k">H₂O</span> 平衡 O → 用 <span class="k">H⁺</span> 平衡 H → 用<span class="k">電子</span>平衡電荷</li>
+    <li>乘整數使兩邊電子數相等</li>
+    <li>相加，消去相同物種</li>
+    <li>檢查原子與電荷都平衡</li>
+  </ol>
+  <div class="eq">MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O<br>Fe²⁺ → Fe³⁺ + e⁻（乘 5）<br>總式：5Fe²⁺ + MnO₄⁻ + 8H⁺ → 5Fe³⁺ + Mn²⁺ + 4H₂O</div>
+  <p class="prose">Cr₂O₇²⁻ → 2Cr³⁺ 需要 <span class="k">6 個電子</span>，也常考。</p>
+  <p class="prose">鹼性溶液：先照酸性做完，再在兩邊加上與 H⁺ 等量的 OH⁻，讓 H⁺ + OH⁻ 合成 H₂O，最後消去兩邊重複的水。</p>
+
+  <h3>氧化還原滴定</h3>
+  <p class="prose">KMnO₄ 是<span class="k">自身指示劑</span>：MnO₄⁻ 深紫色，Mn²⁺ 近乎無色。還原劑耗盡後，多一滴就呈淡紫色，即為終點。計算時注意 MnO₄⁻ : Fe²⁺ = <span class="k">1 : 5</span>。</p>
+  <p class="prose">例：41.56 mL × 1.621×10⁻² M = 6.737×10⁻⁴ mol MnO₄⁻，× 5 = 3.368×10⁻³ mol Fe，× 55.85 = 0.1881 g，占礦石 0.3500 g 的 53.74%。</p>
+</section>
+
+<!-- ============ 失分點 ============ -->
+<section class="unit" id="trap">
+  <div class="unit-head">
+    <div class="big"><small>!</small>錯<span>考前</span></div>
+    <div><h2>常見失分點</h2><p>考前最後看一遍</p></div>
+  </div>
+  <ul class="pitfalls">
+    <li>有效數字乘除和加減規則搞混</li>
+    <li>溫度換算忘記先處理零點</li>
+    <li>把 NaCl 說成「分子」</li>
+    <li>Type II 化合物忘記加羅馬數字，或對 Ag、Zn 多加</li>
+    <li>Type III 第一個元素誤加 mono</li>
+    <li>寫淨離子方程式時把弱酸或沉澱拆開</li>
+    <li>過量離子濃度沒用總體積</li>
+    <li>把氧化劑說成「被氧化」</li>
+    <li>氧化還原只平衡原子，沒平衡電荷</li>
+  </ul>
+</section>
+
+<footer>依 Zumdahl《Chemistry》Ch.1、2、4 整理</footer>
+</main>
+</div>
+
+<script>
+(function(){
+  var toggle = document.getElementById('quizToggle');
+  var keys = document.querySelectorAll('.k');
+  function setQuiz(on){
+    document.body.classList.toggle('quiz-on', on);
+    keys.forEach(function(k){
+      k.classList.remove('shown');
+      if(on){ k.setAttribute('tabindex','0'); k.setAttribute('role','button'); k.setAttribute('aria-label','點擊顯示答案'); }
+      else { k.removeAttribute('tabindex'); k.removeAttribute('role'); k.removeAttribute('aria-label'); }
+    });
+  }
+  toggle.addEventListener('change', function(){ setQuiz(toggle.checked); });
+  keys.forEach(function(k){
+    function reveal(){
+      if(!document.body.classList.contains('quiz-on')) return;
+      k.classList.toggle('shown');
+      if(k.classList.contains('shown')) k.removeAttribute('aria-label');
+      else k.setAttribute('aria-label','點擊顯示答案');
+    }
+    k.addEventListener('click', reveal);
+    k.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); reveal(); } });
+  });
+})();
+</script>
+</body>
+</html>
